@@ -56,12 +56,7 @@ frontend/
 
 The wallet that deploys the contract is the admin. Opening admin.html with any other wallet shows "Access denied".
 
-## 3. Presentation order (10-12 minutes)
-
-1. **Idea (1 min):** loan approval and payout are done by code on the blockchain. Rate is Rs 1,00,000 = 0.01 ETH.
-2. **Architecture (1 min):** website -> MetaMask -> contract.
-3. **Contract (2 min):** `applyForLoan` (the rules and auto-payment), `disburseLoan`, `repayLoan`, then `fundContract` / `withdraw` with their admin `require`.
-4. **Live demo (6 min)**
+ ## 3. A demo 
 
 | # | Who | Action | Result |
 |---|---|---|---|
@@ -72,8 +67,6 @@ The wallet that deploys the contract is the admin. Opening admin.html with any o
 | 5 | Admin | deposit 0.05, click "Send 0.05 ETH" on that row (or borrower clicks Claim ETH) | borrower +0.05 ETH |
 | 6 | Borrower (repayment.html) | pay 50000 (shows 0.005 ETH) | outstanding drops, history row appears |
 | 7 | Admin | show "ETH repaid", withdraw a little | ETH returns to admin wallet |
-
-5. **Wrap-up (1 min):** rules enforced by code, real ETH moved, public history. Limits: fixed rate, testnet only, no late fees.
 
 ## 4. Smart contract, every line group
 
@@ -101,13 +94,6 @@ The wallet that deploys the contract is the admin. Opening admin.html with any o
 | `getBorrowerLoans(address)` view | anyone | Ids of a wallet's loans. |
 | `getRepaymentHistory(loanId)` view | anyone | All repayments of a loan. |
 
-**Words your teacher may ask about**
-- `require(condition, "message")`: stops and undoes everything if the condition is false. This is the error handling.
-- `payable`: the function can receive ETH. `msg.value` is the ETH sent, `msg.sender` is the caller.
-- `view`: only reads data, free to call.
-- `memory` vs `storage`: `memory` is a temporary copy; `storage` points to the data saved on the blockchain.
-- `disbursed = true` is set before `transfer` so the same loan can never be paid twice.
-- A contract cannot take ETH from a wallet by itself, so the admin deposits first (`fundContract`) and borrowers are paid from that vault.
 
 ## 5. Frontend, every function
 
